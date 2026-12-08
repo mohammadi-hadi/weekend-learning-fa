@@ -333,6 +333,49 @@ def low_resource_data(src: dict) -> dict:
     }
 
 
+# --------------------------------------------------------------------------
+# Lesson 06: temperature
+# --------------------------------------------------------------------------
+
+# What the lesson's prose and list print, in the order of the data's words
+# (هندوانه، انار، آجیل). If the data is ever re-run and a row comes out
+# different, the build stops, so a person fixes the text first.
+TEMPERATURE_EXPECTED = {0.5: [91, 7, 2], 1: [70, 20, 10], 2: [53, 28, 19]}
+
+
+def temperature_data(src: dict) -> dict:
+    if not src.get("invented"):
+        raise SystemExit("006-temperature.json must mark its scores as invented")
+    words = src["words"]
+    rows = []
+    for r in src["temperatures"]:
+        shown = [r["percent_whole"][w] for w in words]
+        if TEMPERATURE_EXPECTED.get(r["T"]) != shown:
+            raise SystemExit(f"T={r['T']} now gives {shown}, the lesson prints "
+                             f"{TEMPERATURE_EXPECTED.get(r['T'])}; fix the text, then "
+                             "update TEMPERATURE_EXPECTED")
+        rows.append({"T": r["T"], "p": [r["p"][w] for w in words], "percent": shown})
+    if sorted(TEMPERATURE_EXPECTED) != [r["T"] for r in rows]:
+        raise SystemExit("006-temperature.json no longer has the temperatures 0.5, 1 and 2")
+    # Only what the page and notebook use: no send dates, no draft notes.
+    return {
+        "lesson": "06-temperature",
+        "invented": True,
+        "about": (
+            "Three invented scores for three possible next words after the prompt. "
+            "Temperature T divides each score before the scores become probabilities: "
+            "p_i = exp(s_i / T) / sum_j exp(s_j / T). T = 0 means always taking the "
+            "highest score (greedy decoding), the limit of the formula as T goes to 0. "
+            "A real model gives a score to every token in its vocabulary, not to three "
+            "words."),
+        "prompt": src["prompt"],
+        "words": words,
+        "scores": src["scores"],
+        "temperatures": rows,
+        "die": {name: [t["faces"][w] for w in words] for name, t in src["die"].items()},
+    }
+
+
 @dataclass
 class Lesson:
     slug: str
@@ -362,6 +405,8 @@ LESSONS = [
            "data/003-fares.json", fares_data),
     Lesson("04-low-resource", "issues/004-low-resource.html",
            "data/004-low-resource.json", low_resource_data),
+    Lesson("06-temperature", "issues/006-temperature.html",
+           "data/006-temperature.json", temperature_data),
 ]
 
 

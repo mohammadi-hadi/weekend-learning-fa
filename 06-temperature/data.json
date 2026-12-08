@@ -1,0 +1,74 @@
+{
+ "lesson": "06-temperature",
+ "invented": true,
+ "about": "Three invented scores for three possible next words after the prompt. Temperature T divides each score before the scores become probabilities: p_i = exp(s_i / T) / sum_j exp(s_j / T). T = 0 means always taking the highest score (greedy decoding), the limit of the formula as T goes to 0. A real model gives a score to every token in its vocabulary, not to three words.",
+ "prompt": "سفره‌ی شب یلدا بدون",
+ "words": [
+  "هندوانه",
+  "انار",
+  "آجیل"
+ ],
+ "scores": [
+  2,
+  0.75,
+  0
+ ],
+ "temperatures": [
+  {
+   "T": 0.5,
+   "p": [
+    0.90876,
+    0.074596,
+    0.016645
+   ],
+   "percent": [
+    91,
+    7,
+    2
+   ]
+  },
+  {
+   "T": 1,
+   "p": [
+    0.703314,
+    0.201503,
+    0.095183
+   ],
+   "percent": [
+    70,
+    20,
+    10
+   ]
+  },
+  {
+   "T": 2,
+   "p": [
+    0.525447,
+    0.281252,
+    0.193301
+   ],
+   "percent": [
+    53,
+    28,
+    19
+   ]
+  }
+ ],
+ "die": {
+  "usual": [
+   4,
+   1,
+   1
+  ],
+  "hot": [
+   2,
+   2,
+   2
+  ],
+  "zero": [
+   6,
+   0,
+   0
+  ]
+ }
+}

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عددی به اسم دما | یادگیری آخر هفته</title>
+<meta name="description" content="پیش از قرعه‌ی کلمه‌ی بعدی، دما فاصله‌ی احتمال‌ها را کم و زیاد می‌کند.">
+<meta name="author" content="هادی محمدی">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="یادگیری آخر هفته">
+<meta property="og:title" content="عددی به اسم دما">
+<meta property="og:description" content="پیش از قرعه‌ی کلمه‌ی بعدی، دما فاصله‌ی احتمال‌ها را کم و زیاد می‌کند.">
+<meta property="og:image" content="https://mohammadi.cv/weekend-learning-fa/assets/logo.png">
+<link rel="icon" type="image/png" href="../assets/icon-96.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="site-head col">
+<a class="brand" href="../index.html"><img src="../assets/icon-96.png" alt="" width="32" height="32"><span>یادگیری آخر هفته</span></a>
+</header>
+
+<main class="col">
+
+<p class="kicker">درس ۶</p>
+<h1>عددی به اسم دما</h1>
+<p class="standfirst">دیوان حافظ شب یلدا معمولاً غزل دیگری می‌آورد؛ چت‌بات هم به یک سؤال تکراری گاهی جواب دیگری می‌دهد.</p>
+
+<nav aria-label="چهار شکل این درس">
+<ul class="ways">
+<li><a href="#read">بخوانید</a></li>
+<li><a href="#play">بازی کنید</a></li>
+<li><a href="#run">اجرا کنید</a></li>
+<li><a href="#take">با خود ببرید</a></li>
+</ul>
+</nav>
+
+<!-- The text from here to the glossary is newsletter issue 6, word for word.
+     build.py reports any block of the issue that is missing from this page.
+     These blocks differ on purpose:
+     - the first paragraph drops the issue's «دوشنبه ۳۰ آذر شب یلداست», which
+       is true only for Yalda 1405, and opens «شب یلدا در خیلی
+       از خانه‌ها ...»;
+     - «در شماره‌ی اول» reads «در درس اول», «مدل کوچک شماره‌ی اول» reads «مدل
+       کوچک درس اول» and the heading «مدل شماره‌ی اول ...» reads «مدل درس اول ...»;
+     - the glossary heading reads «واژه‌نامه‌ی این درس», not «این شماره»;
+     - the link line «این درس صفحه‌ای هم در وب‌سایتم دارد ...» is left out,
+       since this is that page;
+     - the five-second task asks for LinkedIn comments, so it is left out;
+     - the teaser reads «درس بعد:», drops the issue's date and drops the
+       sentence about the issue that was planned for ۶ آذر. -->
+
+<p id="read">شب یلدا در خیلی از خانه‌ها کسی نیت می‌کند و دیوان حافظ را باز می‌کند. دیوانی که واقعاً هر جایی باز شود، هر غزلی ممکن است بیاورد. ولی دیوانی که سال‌ها ورق خورده، گاهی خودبه‌خود از همان صفحه‌ی همیشگی باز می‌شود.</p>
+
+<p>حالا این جمله‌ی نیمه‌تمام را در ذهنتان تمام کنید: «سفره‌ی شب یلدا بدون». یکی می‌گوید هندوانه، یکی انار، یکی آجیل؛ فردا شاید خودتان هم جواب دیگری بدهید.</p>
+
+<h2>مدل همیشه محتمل‌ترین کلمه را نمی‌نویسد</h2>
+
+<p>در درس اول دیدید که مدل زبانی به هر توکن ممکن برای ادامه‌ی متن یک احتمال می‌دهد. فرض کنید مدلی بعد از این جمله به «هندوانه» ۷۰٪ احتمال بدهد، به «انار» ۲۰٪ و به «آجیل» ۱۰٪. این عددها را خودم ساخته‌ام.</p>
+
+<p>مدل می‌تواند همیشه محتمل‌ترین را بنویسد، یعنی هر بار هندوانه. به این کار انتخاب حریصانه <span class="nw" lang="en">(greedy decoding)</span> می‌گویند. راه دیگر قرعه است: از هر ده بار، حدود هفت بار هندوانه، دو بار انار و یک بار آجیل بیرون می‌آید. اسم این یکی نمونه‌گیری <span lang="en">(sampling)</span> است؛ یعنی بیرون کشیدن کلمه به نسبت احتمالش، نه انتخاب آدم‌ها برای نظرسنجی.</p>
+
+<h2>دما پیش از قرعه، فاصله‌ی احتمال‌ها را کم و زیاد می‌کند</h2>
+
+<p>پیش از قرعه، عدد دیگری به اسم دما <span lang="en">(temperature)</span> هم در کار است. دمای ۱ یعنی همان احتمال‌هایی که مدل حساب کرده. دمای کمتر از ۱ محتمل‌ترین کلمه را محتمل‌تر می‌کند و دمای بیشتر از ۱ احتمال‌ها را به هم نزدیک می‌کند. با همان مثال:</p>
+
+<ul>
+<li>دمای ۰٫۵: «هندوانه» ۹۱٪، «انار» ۷٪، «آجیل» ۲٪</li>
+<li>دمای ۱: «هندوانه» ۷۰٪، «انار» ۲۰٪، «آجیل» ۱۰٪</li>
+<li>دمای ۲: «هندوانه» ۵۳٪، «انار» ۲۸٪، «آجیل» ۱۹٪</li>
+</ul>
+
+<p>دیوانی که هر بار از جایی تصادفی باز شود، مثل دمای خیلی بالاست. همه‌ی غزل‌ها شانس برابر دارند؛ در دمای ۱۰۰ هم هر سه کلمه تقریباً یک‌سوم شانس دارند. دیوانی که همیشه از یک صفحه باز می‌شود، مثل دمای صفر است: قرعه‌ای در کار نیست و مدل همیشه محتمل‌ترین کلمه را می‌نویسد.</p>
+
+<section class="lab" id="play" data-lab="temperature" aria-labelledby="play-title">
+<h2 id="play-title">دما را خودتان بالا و پایین ببرید</h2>
+<p>دما را جابه‌جا کنید و ببینید احتمال سه کلمه بعد از «سفره‌ی شب یلدا بدون» چطور عوض می‌شود. بعد ده بار قرعه بکشید و این کار را چند بار تکرار کنید. سه امتیاز این ابزار همان امتیازهای ساختگی درس است.</p>
+<div class="sliders">
+<div class="slider"><label for="temp-t">دما</label><input id="temp-t" type="range" min="0" max="3" step="0.1" value="1" dir="ltr" data-t><output for="temp-t" data-t-out>۱</output></div>
+</div>
+<ol class="bars" data-bars aria-label="سه کلمه‌ی ممکن بعدی و احتمال هر کدام"></ol>
+<div class="readout" data-readout aria-live="polite"></div>
+<div class="actions">
+<button type="button" class="btn" data-draw>ده بار قرعه بکش</button>
+<button type="button" class="btn" data-preset="0">دمای صفر</button>
+<button type="button" class="btn" data-preset="0.5">دمای ۰٫۵</button>
+<button type="button" class="btn" data-preset="1">دمای ۱</button>
+<button type="button" class="btn" data-preset="2">دمای ۲</button>
+</div>
+<ul class="pieces" data-draws aria-label="کلمه‌هایی که قرعه آورد"></ul>
+<noscript><p class="note">این بخش با جاوااسکریپت کار می‌کند که در مرورگر شما خاموش است. سه امتیاز و احتمال‌ها در <a href="data.json">فایل داده‌های درس</a> هم هست.</p></noscript>
+</section>
+
+<h2>مدل درس اول با دمای صفر کار می‌کرد</h2>
+
+<p>مدل کوچک درس اول را روی لپ‌تاپ خودم با دمای صفر اجرا کرده بودم. بعد از «تا تنور گرم است،» محتمل‌ترین تکه فقط ۳٪ احتمال داشت، ولی مدل همان را نوشت و جمله را با «آشپزخانه سرد است» تمام کرد. با دمای ۱ و قرعه، این تکه از هر صد بار فقط حدود سه بار بیرون می‌آمد.</p>
+
+<p>این آزمایش کوچکی بود. آن مدل را دو بار با دمای صفر اجرا کردم و جواب‌ها یکی بود، ولی احتمال‌ها کمی فرق داشتند. دومین تکه‌ی محتمل، «ب»، هم تقریباً ۳٪ احتمال داشت و فرقی به این کوچکی می‌تواند جای این دو را عوض کند؛ پس نمی‌گویم دمای صفر همیشه دقیقاً همان جواب را می‌دهد. نمی‌دانم چت‌بات‌هایی مثل چت‌جی‌پی‌تی با چه دمایی کار می‌کنند.</p>
+
+<h2>جواب تازه از قرعه‌ی تازه می‌آید</h2>
+
+<p>خیلی‌ها فکر می‌کنند وقتی چت‌بات به همان سؤال جواب دیگری می‌دهد، نظرش عوض شده است. ولی اگر متنی که مدل می‌بیند عین قبل باشد، احتمال‌ها عملاً همان است و فقط قرعه فرق کرده. اگر این بار انار بیاید، احتمال «هندوانه» هنوز ۷۰٪ است. دیوان هم وقتی غزل دیگری می‌آورد، همان دیوان است.</p>
+
+<h2>ده دقیقه با قلم و کاغذ</h2>
+
+<p>یک تاس بردارید: وجه‌های ۱ تا ۴ هندوانه، وجه ۵ انار و وجه ۶ آجیل. ده بار بریزید و هر بار جمله‌ی سفره‌ی یلدا را با کلمه‌ای که آمد کامل کنید.</p>
+
+<p>بعد دما را بالا ببرید: وجه‌های ۱ و ۲ را هندوانه، ۳ و ۴ را انار و ۵ و ۶ را آجیل بگیرید و دوباره ده بار بریزید؛ این همان دیوانی است که هر جایی باز می‌شود. در آخر هر شش وجه را به هندوانه بدهید؛ این دمای صفر است و دیگر لازم نیست تاس بریزید: فهرست سوم ده بار هندوانه است. ببینید جمله‌های کدام فهرست بیشتر با هم فرق دارند.</p>
+
+<p>اگر پایتون <span lang="en">(Python)</span> روی کامپیوترتان هست، این برنامه بدون اینترنت همان احتمال‌ها را حساب می‌کند. سه عدد اول برنامه امتیاز <span lang="en">(score)</span> ساختگی هندوانه و انار و آجیل‌اند و سه عدد بعدی دما. برنامه هر امتیاز را بر دما تقسیم می‌کند و بعد امتیازها را به احتمال تبدیل می‌کند:</p>
+
+<pre dir="ltr" lang="en"><code>import math
+
+scores = [2, 0.75, 0]
+for t in [0.5, 1, 2]:
+    e = [math.exp(s / t) for s in scores]
+    print(t, [round(100 * x / sum(e)) for x in e])</code></pre>
+
+<p>برنامه برای هر دما همان سه درصدی را چاپ می‌کند که در فهرست بالا آمد. این برنامه فقط سه کلمه را می‌بیند؛ مدل واقعی به همه‌ی توکن‌های فهرستش امتیاز می‌دهد.</p>
+
+<h2>واژه‌نامه‌ی این درس</h2>
+
+<ul class="glossary">
+<li><b>دما <span lang="en">(temperature)</span>:</b> عددی که پیش از قرعه، فاصله‌ی احتمال‌ها را کم و زیاد می‌کند؛ دمای صفر مثل دیوانی است که همیشه از یک صفحه باز می‌شود.</li>
+<li><b>نمونه‌گیری <span lang="en">(sampling)</span>:</b> انتخاب کلمه‌ی بعدی با قرعه، به نسبت احتمال هر کلمه، مثل تاسی که چهار وجهش هندوانه است.</li>
+<li><b>انتخاب حریصانه <span class="nw" lang="en">(greedy decoding)</span>:</b> نوشتن محتمل‌ترین کلمه در هر قدم، یعنی دمای صفر.</li>
+</ul>
+
+<p>«یادگیری آخر هفته» خواهر فارسی خبرنامه‌ی انگلیسی‌ام <a href="https://www.linkedin.com/newsletters/weekend-learning-7044258763238731776/" lang="en">Weekend Learning</a> است که درباره‌ی ارزیابی مدل‌هاست و در هفته‌هایی می‌آید که این یکی نمی‌آید.</p>
+
+<p class="next"><b>درس بعد:</b> مدل از کجا می‌فهمد اشتباه کرده است؟ دو هواشناس ساختگی را در یک هفته مقایسه می‌کنیم: یکی هر روز ۲ درجه خطا دارد و دیگری شش روز درست می‌گوید، ولی یک روز ۱۰ درجه خطا دارد. تابع زیان <span class="nw" lang="en">(loss function)</span> این خطاها را به یک عدد تبدیل می‌کند و اینکه کدام هواشناس بهتر است، به همین تابع بستگی دارد.</p>
+
+<h2 id="run">این درس را اجرا کنید و با خود ببرید</h2>
+
+<p>دفترچه‌ی ژوپیتر <span class="nw" lang="en">(Jupyter notebook)</span> این درس جز خود پایتون <span lang="en">(Python)</span> به چیز دیگری نیاز ندارد و بدون اینترنت اجرا می‌شود: احتمال سه کلمه را در چند دما حساب می‌کند، دمای صفر را نشان می‌دهد و هزار بار قرعه می‌کشد تا ببینید سهم هر کلمه چقدر به احتمالش نزدیک است. <a href="06-temperature.ipynb" download>فایل دفترچه</a> را دانلود کنید یا آن را <a href="https://github.com/mohammadi-hadi/weekend-learning-fa/blob/main/06-temperature/06-temperature.ipynb">در گیت‌هاب ببینید</a>.</p>
+
+<p id="take">کل درس، با همین صفحه و ابزارها و داده‌هایش، در یک فایل زیپ هم هست. <a href="06-temperature-offline.zip" download>فایل زیپ درس</a> <span data-zip-size="06-temperature">(حدود ۷۱ کیلوبایت)</span> را دانلود و از حالت فشرده خارج کنید، بعد فایل <span lang="en">index.html</span> را در مرورگر باز کنید.</p>
+
+<p>درس‌های تازه هر دو هفته یک بار، جمعه‌ها، در <a href="https://www.linkedin.com/newsletters/7508807306889863168/">خبرنامه‌ی یادگیری آخر هفته در لینکدین</a> می‌آیند.</p>
+
+</main>
+
+<footer class="site-foot">
+<div class="col">
+<p><a href="../index.html">همه‌ی درس‌های یادگیری آخر هفته</a></p>
+<p>هادی محمدی</p>
+</div>
+</footer>
+
+<script type="application/json" id="lesson-data">{"lesson":"06-temperature","invented":true,"about":"Three invented scores for three possible next words after the prompt. Temperature T divides each score before the scores become probabilities: p_i = exp(s_i / T) / sum_j exp(s_j / T). T = 0 means always taking the highest score (greedy decoding), the limit of the formula as T goes to 0. A real model gives a score to every token in its vocabulary, not to three words.","prompt":"سفره‌ی شب یلدا بدون","words":["هندوانه","انار","آجیل"],"scores":[2,0.75,0],"temperatures":[{"T":0.5,"p":[0.90876,0.074596,0.016645],"percent":[91,7,2]},{"T":1,"p":[0.703314,0.201503,0.095183],"percent":[70,20,10]},{"T":2,"p":[0.525447,0.281252,0.193301],"percent":[53,28,19]}],"die":{"usual":[4,1,1],"hot":[2,2,2],"zero":[6,0,0]}}</script>
+<script src="../assets/temperature.js"></script>
+</body>
+</html>
