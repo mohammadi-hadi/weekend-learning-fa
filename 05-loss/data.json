@@ -1,0 +1,36 @@
+{
+ "lesson": "05-loss",
+ "invented": true,
+ "about": "Errors, in degrees Celsius, of two invented weather forecasters over one week. The mean absolute error averages the size of the errors; the mean squared error averages their squares. The smaller average is the better forecaster under that rule.",
+ "unit": "degrees Celsius",
+ "forecasters": [
+  {
+   "name": "هواشناس اول",
+   "errors": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "mean_absolute_error": 2.0,
+   "mean_squared_error": 4.0
+  },
+  {
+   "name": "هواشناس دوم",
+   "errors": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    10,
+    0
+   ],
+   "mean_absolute_error": 1.4286,
+   "mean_squared_error": 14.2857
+  }
+ ]
+}

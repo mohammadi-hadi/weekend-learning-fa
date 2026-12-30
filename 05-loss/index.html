@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عددی به اسم زیان | یادگیری آخر هفته</title>
+<meta name="description" content="تابع زیان همه‌ی خطاها را به یک عدد تبدیل می‌کند؛ اینکه از دو هواشناس کدام بهتر است، به همین قاعده بستگی دارد.">
+<meta name="author" content="هادی محمدی">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="یادگیری آخر هفته">
+<meta property="og:title" content="عددی به اسم زیان">
+<meta property="og:description" content="تابع زیان همه‌ی خطاها را به یک عدد تبدیل می‌کند؛ اینکه از دو هواشناس کدام بهتر است، به همین قاعده بستگی دارد.">
+<meta property="og:image" content="https://mohammadi.cv/weekend-learning-fa/assets/logo.png">
+<link rel="icon" type="image/png" href="../assets/icon-96.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header class="site-head col">
+<a class="brand" href="../index.html"><img src="../assets/icon-96.png" alt="" width="32" height="32"><span>یادگیری آخر هفته</span></a>
+</header>
+
+<main class="col">
+
+<p class="kicker">درس ۵</p>
+<h1>عددی به اسم زیان</h1>
+<p class="standfirst">دو هواشناس در یک هفته اشتباه کرده‌اند؛ اینکه کدام بهتر است، به روش حساب کردن خطا بستگی دارد.</p>
+
+<nav aria-label="چهار شکل این درس">
+<ul class="ways">
+<li><a href="#read">بخوانید</a></li>
+<li><a href="#play">بازی کنید</a></li>
+<li><a href="#run">اجرا کنید</a></li>
+<li><a href="#take">با خود ببرید</a></li>
+</ul>
+</nav>
+
+<!-- The text from here to the glossary is newsletter issue 5, word for word.
+     build.py reports any block of the issue that is missing from this page.
+     These blocks differ on purpose:
+     - «در شماره‌ی سوم» reads «در درس سوم»;
+     - the glossary heading reads «واژه‌نامه‌ی این درس», not «این شماره»;
+     - the link line «این درس صفحه‌ای هم در وب‌سایتم دارد ...» is left out,
+       since this is that page;
+     - the five-second task asks for LinkedIn comments, so it is left out;
+     - the teaser names lesson 7, since lesson 6 came out first, and drops the
+       issue's date. -->
+
+
+<p id="read">هواشناس اول هر روز ۲ درجه خطا داشته است؛ خطا یعنی فاصله‌ی پیش‌بینی با دمای واقعی. هواشناس دوم شش روز دقیقاً درست گفته، ولی یک روز ۱۰ درجه خطا داشته است. این دو هواشناس خیالی‌اند و عددها را خودم ساخته‌ام. پیش از خواندن ادامه، هواشناسی را که به نظرتان بهتر است انتخاب کنید.</p>
+
+<h2>با میانگین خطا، هواشناس دوم بهتر است</h2>
+
+<p>ساده‌ترین راه این است که خطای هفت روز را جمع کنید و بر هفت تقسیم کنید. خطای هواشناس اول روی هم ۱۴ درجه است و میانگینش ۲ می‌شود. خطای هواشناس دوم روی هم ۱۰ درجه است و میانگینش حدود ۱٫۴. پس دومی برنده است.</p>
+
+<p>در این حساب فقط اندازه‌ی خطا مهم است: ۲ درجه گرم‌تر با ۲ درجه سردتر فرقی ندارد. اسم این عدد میانگین قدر مطلق خطا <span class="nw" lang="en">(mean absolute error)</span> است.</p>
+
+<h2>با توان دوم خطا، هواشناس اول بهتر می‌شود</h2>
+
+<p>حالا پیش از جمع زدن، هر خطا را به توان دو برسانید، یعنی در خودش ضرب کنید. خطای ۲ درجه می‌شود ۴ و خطای ۱۰ درجه می‌شود ۱۰۰. جمع اولی ۲۸ است و میانگینش ۴. جمع دومی ۱۰۰ است و میانگینش حدود ۱۴٫۳. پس این بار اولی برنده است.</p>
+
+<p>خطای ۱۰ درجه پنج برابر خطای ۲ درجه است، ولی توان دومش ۲۵ برابر می‌شود. در این حساب، یک اشتباه بزرگ از چند اشتباه کوچک گران‌تر تمام می‌شود. توان دوم را مربع هم می‌نامند؛ برای همین اسم این عدد میانگین مربعات خطا <span class="nw" lang="en">(mean squared error)</span> است.</p>
+
+<h2>تابع زیان، خطاها را به یک عدد تبدیل می‌کند</h2>
+
+<p>به چنین قاعده‌ای تابع زیان <span class="nw" lang="en">(loss function)</span> می‌گویند و به عددی که از آن درمی‌آید، زیان <span lang="en">(loss)</span>. هر چه زیان کمتر باشد، پیش‌بینی بهتر بوده است. در دو حساب بالا هیچ پیش‌بینی‌ای عوض نشد. فقط قاعده عوض شد و برنده هم عوض شد.</p>
+
+<p>پس کسی که مدلی می‌سازد، باید اول تصمیم بگیرد کدام اشتباه برایش بدتر است. اگر هر درجه خطا به یک اندازه به شما ضرر بزند، هواشناس دوم بهتر است، چون جمع خطایش کمتر است. ولی باغداری که با یک شب سرمای پیش‌بینی‌نشده شکوفه‌هایش را از دست می‌دهد، احتمالاً اولی را انتخاب می‌کند که خطایش هیچ روزی بیشتر از ۲ درجه نبوده است.</p>
+
+<section class="lab" id="play" data-lab="loss" aria-labelledby="play-title">
+<h2 id="play-title">خطای هواشناس دوم را خودتان کم و زیاد کنید</h2>
+<p>هواشناس اول هر روز ۲ درجه خطا دارد. هواشناس دوم فقط یک روز خطا دارد. خطای آن یک روز را کم و زیاد کنید و ببینید با هر قاعده کدام برنده است. عدد کوچک‌تر برنده است و نوارش هم کوتاه‌تر است. این خطاها همان خطاهای ساختگی درس است.</p>
+<p class="note">تمرین <a href="#pencil">«ده دقیقه با قلم و کاغذ»</a> پایین‌تر در همین صفحه است؛ اول آن را انجام دهید، چون این ابزار جوابش را نشان می‌دهد.</p>
+<div class="sliders">
+<div class="slider"><label for="loss-miss">خطای آن یک روز، به درجه</label><input id="loss-miss" type="range" min="0" max="14" step="1" value="10" dir="ltr" data-miss><output for="loss-miss" data-miss-out>۱۰</output></div>
+</div>
+<p class="lab-label" id="rule-abs">میانگین خطا</p>
+<ol class="bars" data-rule="abs" aria-labelledby="rule-abs"></ol>
+<p class="lab-label" id="rule-sq">میانگین توان دوم خطا</p>
+<ol class="bars" data-rule="sq" aria-labelledby="rule-sq"></ol>
+<div class="readout" data-readout aria-live="polite"></div>
+<div class="actions">
+<button type="button" class="btn" data-preset="4">۴ درجه</button>
+<button type="button" class="btn" data-preset="5">۵ درجه</button>
+<button type="button" class="btn" data-preset="6">۶ درجه</button>
+<button type="button" class="btn" data-preset="10">۱۰ درجه</button>
+<button type="button" class="btn" data-preset="14">۱۴ درجه</button>
+</div>
+<noscript><p class="note">این بخش با جاوااسکریپت کار می‌کند که در مرورگر شما خاموش است. خطاها و میانگین‌ها در <a href="data.json">فایل داده‌های درس</a> هم هست.</p></noscript>
+</section>
+
+<h2>آموزش مدل یعنی کم کردن همین عدد</h2>
+
+<p>در درس سوم، کامپیوتر کرایه‌ی پایه و نرخ تاکسی را طوری پیدا کرد که جمع توان دوم خطاها به کمترین مقدار برسد. آن جمع، زیان همان مدل بود: با حدس اول ۲۰۴ شد و با بهترین پارامترها ۱۲.</p>
+
+<p>مدل زبانی هم همین‌طور آموزش می‌بیند. متن آموزشی از پیش نوشته شده است، پس کلمه‌ی بعدی معلوم است. اگر مدل به آن کلمه احتمال زیادی داده باشد، زیانش کم است و اگر احتمال کمی داده باشد، زیاد. در آموزش، همین عدد نشان می‌دهد مدل چقدر اشتباه کرده است. بعد پارامترها کمی تغییر می‌کنند تا زیان کمتر شود و این کار بارها تکرار می‌شود.</p>
+
+<h2>زیان کم دلیل درست بودن حرف مدل نیست</h2>
+
+<p>خیلی‌ها فکر می‌کنند مدلی که خوب آموزش دیده باشد، همیشه حرف درست می‌زند. ولی زیان فقط نشان می‌دهد مدل زبانی کلمه‌ی بعدی متن را چقدر خوب حدس زده است، چه متن درست باشد چه غلط. فرض کنید در متن آموزشی به اشتباه نوشته باشند «پایتخت استرالیا سیدنی است». مدلی که بعد از «پایتخت استرالیا» به کلمه‌ی «سیدنی» احتمال زیادی بدهد، زیانش برای این کلمه کم است، با اینکه کانبرا پایتخت استرالیاست.</p>
+
+<h2 id="pencil">ده دقیقه با قلم و کاغذ</h2>
+
+<p>خطای هفت روز را برای هر دو هواشناس زیر هم بنویسید و توان دوم هر خطا را جلویش بگذارید. بعد خطای ۱۰ درجه‌ای هواشناس دوم را کم‌کم کوچک کنید: ۸، ۶، ۵ و ۴. با هر عدد، هر دو میانگینش را دوباره حساب کنید و ببینید هواشناس دوم از چه عددی به بعد با هر دو قاعده برنده می‌شود.</p>
+
+<p>بعد ماجرای دو هواشناس را برای سه نفر تعریف کنید و بپرسید به پیش‌بینی کدام اعتماد می‌کنند. هر کس اولی را انتخاب کند، احتمالاً یک اشتباه بزرگ را از چند اشتباه کوچک بدتر می‌داند.</p>
+
+<p>اگر پایتون <span lang="en">(Python)</span> روی کامپیوترتان هست، این برنامه بدون اینترنت هر دو میانگین را برای هر دو هواشناس حساب می‌کند:</p>
+
+<pre dir="ltr" lang="en"><code>first = [2, 2, 2, 2, 2, 2, 2]
+second = [0, 0, 0, 0, 0, 10, 0]
+for errors in [first, second]:
+    print(round(sum(abs(e) for e in errors) / 7, 1),
+          round(sum(e * e for e in errors) / 7, 1))</code></pre>
+
+<p>برنامه برای اولی ۲ و ۴ و برای دومی ۱٫۴ و ۱۴٫۳ را چاپ می‌کند. انتخاب قاعده با خود شماست.</p>
+
+<h2>واژه‌نامه‌ی این درس</h2>
+
+<ul class="glossary">
+<li><b>تابع زیان <span class="nw" lang="en">(loss function)</span>:</b> قاعده‌ای که خطاهای مدل را به یک عدد به اسم زیان تبدیل می‌کند؛ آموزش یعنی پیدا کردن پارامترهایی که این عدد را کم می‌کنند.</li>
+<li><b>میانگین قدر مطلق خطا <span class="nw" lang="en">(mean absolute error)</span>:</b> میانگین اندازه‌ی خطاها؛ خطای ۱۰ درجه پنج برابر خطای ۲ درجه حساب می‌شود.</li>
+<li><b>میانگین مربعات خطا <span class="nw" lang="en">(mean squared error)</span>:</b> میانگین توان دوم خطاها؛ خطای ۱۰ درجه، ۲۵ برابر خطای ۲ درجه حساب می‌شود.</li>
+</ul>
+
+<p>«یادگیری آخر هفته» خواهر فارسی خبرنامه‌ی انگلیسی‌ام <a href="https://www.linkedin.com/newsletters/weekend-learning-7044258763238731776/" lang="en">Weekend Learning</a> است که درباره‌ی ارزیابی مدل‌هاست و در هفته‌هایی می‌آید که این یکی نمی‌آید.</p>
+
+<p class="next"><b>درس بعد:</b> <a href="https://mohammadi.cv/weekend-learning-fa/06-temperature/">درس ۶، عددی به اسم دما</a>، زودتر آمده و همین حالا در سایت هست. درس ۷ هنوز در راه است: مدلی که همیشه می‌گوید «باران نمی‌آید»، در شهری کم‌باران بیشتر روزها درست می‌گوید. ولی روزهایی را که باران می‌آید، حتی یک بار هم درست پیش‌بینی نمی‌کند. در آن درس می‌بینید چرا درصد جواب‌های درست گاهی گمراهتان می‌کند.</p>
+
+<h2 id="run">این درس را اجرا کنید و با خود ببرید</h2>
+
+<p>دفترچه‌ی ژوپیتر <span class="nw" lang="en">(Jupyter notebook)</span> این درس جز خود پایتون <span lang="en">(Python)</span> به چیز دیگری نیاز ندارد و بدون اینترنت اجرا می‌شود: دو هواشناس را با هر دو قاعده مقایسه می‌کند، خطای آن یک روز را کم‌کم کوچک می‌کند، جمع توان دوم خطاهای تاکسی درس سوم را حساب می‌کند و زیان یک مدل زبانی را برای یک کلمه نشان می‌دهد. <a href="05-loss.ipynb" download>فایل دفترچه</a> را دانلود کنید یا آن را <a href="https://github.com/mohammadi-hadi/weekend-learning-fa/blob/main/05-loss/05-loss.ipynb">در گیت‌هاب ببینید</a>.</p>
+
+<p id="take">کل درس، با همین صفحه و ابزارها و داده‌هایش، در یک فایل زیپ هم هست. <a href="05-loss-offline.zip" download>فایل زیپ درس</a> <span data-zip-size="05-loss">(حدود ۷۰ کیلوبایت)</span> را دانلود و از حالت فشرده خارج کنید، بعد فایل <span lang="en">index.html</span> را در مرورگر باز کنید.</p>
+
+<p>درس‌های تازه هر دو هفته یک بار، جمعه‌ها، در <a href="https://www.linkedin.com/newsletters/7508807306889863168/">خبرنامه‌ی یادگیری آخر هفته در لینکدین</a> می‌آیند.</p>
+
+</main>
+
+<footer class="site-foot">
+<div class="col">
+<p><a href="../index.html">همه‌ی درس‌های یادگیری آخر هفته</a></p>
+<p>هادی محمدی</p>
+</div>
+</footer>
+
+<script type="application/json" id="lesson-data">{"lesson":"05-loss","invented":true,"about":"Errors, in degrees Celsius, of two invented weather forecasters over one week. The mean absolute error averages the size of the errors; the mean squared error averages their squares. The smaller average is the better forecaster under that rule.","unit":"degrees Celsius","forecasters":[{"name":"هواشناس اول","errors":[2,2,2,2,2,2,2],"mean_absolute_error":2.0,"mean_squared_error":4.0},{"name":"هواشناس دوم","errors":[0,0,0,0,0,10,0],"mean_absolute_error":1.4286,"mean_squared_error":14.2857}]}</script>
+<script src="../assets/loss.js"></script>
+</body>
+</html>

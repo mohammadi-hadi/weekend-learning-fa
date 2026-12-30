@@ -334,6 +334,46 @@ def low_resource_data(src: dict) -> dict:
 
 
 # --------------------------------------------------------------------------
+# Lesson 05: the loss function
+# --------------------------------------------------------------------------
+
+# What the lesson's prose prints for the two forecasters, rounded as it prints
+# it: mean absolute error, then mean squared error. If the data is ever re-run
+# and one of these comes out different, the build stops, so a person fixes the
+# text first.
+LOSS_EXPECTED = {"A": ("2.0", "4.0"), "B": ("1.4", "14.3")}
+FORECASTERS = {"A": "هواشناس اول", "B": "هواشناس دوم"}
+
+
+def loss_data(src: dict) -> dict:
+    if not src.get("invented"):
+        raise SystemExit("005-loss.json must mark its forecasters as invented")
+    rows = []
+    for key, name in FORECASTERS.items():
+        f = src["forecasters"][key]
+        shown = (f"{f['mean_abs']:.1f}", f"{f['mean_sq']:.1f}")
+        if shown != LOSS_EXPECTED[key] or len(f["errors"]) != 7:
+            raise SystemExit(f"forecaster {key} now gives {shown} over {len(f['errors'])} days, "
+                             f"the lesson prints {LOSS_EXPECTED[key]} over 7; fix the text, "
+                             "then update LOSS_EXPECTED")
+        rows.append({"name": name, "errors": f["errors"],
+                     "mean_absolute_error": round(f["mean_abs"], 4),
+                     "mean_squared_error": round(f["mean_sq"], 4)})
+    # Only what the page and notebook use: no send dates, no draft notes.
+    return {
+        "lesson": "05-loss",
+        "invented": True,
+        "about": (
+            "Errors, in degrees Celsius, of two invented weather forecasters over one "
+            "week. The mean absolute error averages the size of the errors; the mean "
+            "squared error averages their squares. The smaller average is the better "
+            "forecaster under that rule."),
+        "unit": "degrees Celsius",
+        "forecasters": rows,
+    }
+
+
+# --------------------------------------------------------------------------
 # Lesson 06: temperature
 # --------------------------------------------------------------------------
 
@@ -405,6 +445,8 @@ LESSONS = [
            "data/003-fares.json", fares_data),
     Lesson("04-low-resource", "issues/004-low-resource.html",
            "data/004-low-resource.json", low_resource_data),
+    Lesson("05-loss", "issues/005-loss.html",
+           "data/005-loss.json", loss_data),
     Lesson("06-temperature", "issues/006-temperature.html",
            "data/006-temperature.json", temperature_data),
 ]
